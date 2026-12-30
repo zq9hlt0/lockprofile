@@ -2,7 +2,7 @@
 
 This source candidate is private until independent review. The tested source tree
 is carried by the review packet's git archive and bundle. No registry publication,
-outside project bug, outside use, or personal review by Anish is claimed.
+outside project bug or outside use is claimed.
 
 ## Scope
 
