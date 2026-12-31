@@ -7,6 +7,7 @@ import sys
 import tomllib
 
 from .core import compare
+from .text import render
 
 
 def read_regular(path):
@@ -42,6 +43,12 @@ def main(argv=None):
         help="JSON of all 11 marker environment fields; repeat for up to 16 explicit targets",
     )
     parser.add_argument("--max-nodes", type=int, default=100_000)
+    parser.add_argument(
+        "--format",
+        choices=("json", "text"),
+        default="json",
+        help="text is a short summary; json (default) has the full detail",
+    )
     args = parser.parse_args(argv)
     try:
         if len(args.environment) > 16:
@@ -85,7 +92,15 @@ def main(argv=None):
                     for index, item in enumerate(reports)
                 ],
             }
-        output = json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n"
+        if args.format == "json":
+            output = json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n"
+        elif len(reports) == 1:
+            output = render(report)
+        else:
+            output = report["status"] + "\n" + "".join(
+                f"\ntarget {index}\n" + render(item)
+                for index, item in enumerate(reports)
+            )
         sys.stdout.write(output)
         sys.stdout.flush()
     except (ValueError, OSError, RecursionError, TypeError) as error:

@@ -26,6 +26,10 @@ lockprofile examples/before.toml examples/after.toml \
   --environment examples/linux311.json
 ```
 
+A real lock upgrade can make the JSON report very long. `--format text` prints a
+short summary instead: the status, how many profiles differ with one example, and
+each changed package with its old and new version. The exit codes are the same.
+
 The synthetic example changes only the version selected when `color` is enabled
 and `progress` is disabled. A public `dev` group doubles the affected count:
 **two of eight** explicit profiles change. The empty and all-enabled profiles
