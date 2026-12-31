@@ -1,5 +1,6 @@
 """A short readable summary of a comparison report. The JSON has the full detail."""
 
+
 # Names and versions come from the lock files and go to a terminal.
 def _clean(value):
     return "".join(c if c.isprintable() else repr(c)[1:-1] for c in str(value))
@@ -31,8 +32,10 @@ def _count(number, word):
 def render(report):
     lines = [
         report["status"],
-        f"explicit profiles: {report['explicit_profiles']}, "
-        f"comparable: {report['comparable_profiles']}",
+        (
+            f"explicit profiles: {report['explicit_profiles']}, "
+            f"comparable: {report['comparable_profiles']}"
+        ),
     ]
     for key, label in (
         ("changed_profiles", "selection differs"),

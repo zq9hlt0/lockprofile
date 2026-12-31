@@ -93,13 +93,19 @@ def main(argv=None):
                 ],
             }
         if args.format == "json":
-            output = json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n"
+            output = (
+                json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n"
+            )
         elif len(reports) == 1:
             output = render(report)
         else:
-            output = report["status"] + "\n" + "".join(
-                f"\ntarget {index}\n" + render(item)
-                for index, item in enumerate(reports)
+            output = (
+                report["status"]
+                + "\n"
+                + "".join(
+                    f"\ntarget {index}\n" + render(item)
+                    for index, item in enumerate(reports)
+                )
             )
         sys.stdout.write(output)
         sys.stdout.flush()

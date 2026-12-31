@@ -19,7 +19,8 @@ The runtime deliberately pins `packaging==26.3`, the tested reference validator
 and scalar marker evaluator. A dependency bump requires rerunning the marker,
 selection, count and witness differential oracles, mutation controls and
 installed-wheel tests on supported Python versions before changing the pin.
-This is not a registry release.
+PyPI has lockprofile 0.1.1, which is older than this repository and has no
+`--format text`.
 
 ```sh
 lockprofile examples/before.toml examples/after.toml \

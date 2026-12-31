@@ -8,8 +8,14 @@ from lockprofile.cli import main
 from lockprofile.text import _package
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
-ARGS = [str(EXAMPLES / "before.toml"), str(EXAMPLES / "after.toml"),
-        "--environment", str(EXAMPLES / "linux311.json"), "--format", "text"]
+ARGS = [
+    str(EXAMPLES / "before.toml"),
+    str(EXAMPLES / "after.toml"),
+    "--environment",
+    str(EXAMPLES / "linux311.json"),
+    "--format",
+    "text",
+]
 
 
 def run(args):
@@ -39,7 +45,7 @@ class TextFormat(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory, "pylock.toml")
             path.write_text(lock)
-            code, text = run([str(path), str(path), *ARGS[2:]])
+            _, text = run([str(path), str(path), *ARGS[2:]])
         self.assertTrue(text.startswith("NO_COMMON_PERMITTED_PROFILE\n"), text)
         self.assertIn("default install: neither lock applies to this environment", text)
         self.assertNotIn("same selection", text)
