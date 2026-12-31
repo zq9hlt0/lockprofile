@@ -1,5 +1,6 @@
 import contextlib
 import io
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -32,6 +33,16 @@ class TextFormat(unittest.TestCase):
         code, text = run([ARGS[0], ARGS[0], *ARGS[2:]])
         self.assertEqual(code, 0)
         self.assertNotIn("changed", text)
+
+    def test_neither_lock_applies(self):
+        lock = 'lock-version = "1.0"\ncreated-by = "t"\nrequires-python = "<3"\npackages = []\n'
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory, "pylock.toml")
+            path.write_text(lock)
+            code, text = run([str(path), str(path), *ARGS[2:]])
+        self.assertTrue(text.startswith("NO_COMMON_PERMITTED_PROFILE\n"), text)
+        self.assertIn("default install: neither lock applies to this environment", text)
+        self.assertNotIn("same selection", text)
 
     def test_several_targets(self):
         code, text = run(ARGS + ["--environment", ARGS[3]])

@@ -58,7 +58,9 @@ def render(report):
         ]
     default = report["default_invocation"]
     before, after = default["before"], default["after"]
-    if not default["changed"]:
+    if not default["changed"] and not before["permitted"]:
+        lines.append("default install: neither lock applies to this environment")
+    elif not default["changed"]:
         lines.append("default install: same selection")
     else:
         lines.append("default install: differs")
